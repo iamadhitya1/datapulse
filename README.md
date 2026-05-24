@@ -12,7 +12,7 @@
 [![Powered by Vite](https://img.shields.io/badge/Vite-8-646cff?style=flat-square&logo=vite)](https://vitejs.dev)
 [![Charts by Recharts](https://img.shields.io/badge/Recharts-3-ff7300?style=flat-square)](https://recharts.org)
 [![License: Private](https://img.shields.io/badge/License-Private-red?style=flat-square)]()
-[![by Rewrite Labs](https://img.shields.io/badge/by-Rewrite%20Labs-7c6dfa?style=flat-square)](https://rewrite-labs.netlify.app/)
+[![by Rewrite Labs](https://img.shields.io/badge/by-Rewrite%20Labs-7c6dfa?style=flat-square)](https://rewritelabs.vercel.app/)
 
 </div>
 
@@ -89,7 +89,7 @@ DataPulse runs entirely in the browser. There is no backend, no database, and no
 
 ## The Builder
 
-**M. Adhitya** — AI Specialist & Tech Scriptwriter at [Rewrite Labs](https://rewrite-labs.netlify.app/).
+**M. Adhitya** — AI Specialist & Tech Scriptwriter at [Rewrite Labs](https://rewritelabs.vercel.app/).
 
 Operating at the intersection of complex engineering and high-signal communication. DataPulse is built on the Rewrite Labs philosophy: **Systems over Hustle** — intelligent tools that do the heavy lifting so you don't have to.
 

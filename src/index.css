@@ -1,0 +1,86 @@
+@import '@fontsource/syne/700.css';
+@import '@fontsource/syne/800.css'; /* Added 800 for extra bold tech headlines */
+@import '@fontsource/dm-sans/400.css';
+@import '@fontsource/dm-sans/500.css';
+@import '@fontsource/dm-sans/700.css';
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0a0a0f;
+  --bg2: #111118;
+  --bg3: #18181f;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --text: #f0f0f5;
+  --muted: #8888a0;
+  --accent: #7c6dfa;
+  --accent2: #fa6d8a;
+  --accent3: #6dfabc;
+  --accent4: #fac96d;
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --radius: 20px; /* Slightly larger for a more modern 'app' feel */
+  --radius-sm: 10px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root { min-height: 100vh; }
+
+/* Scrollbar Refinement */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--bg3); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* Animation Suite */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 0.5; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+.fade-up   { animation: fadeUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.fade-up-1 { animation: fadeUp 0.6s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.fade-up-2 { animation: fadeUp 0.6s 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.fade-up-3 { animation: fadeUp 0.6s 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.fade-up-4 { animation: fadeUp 0.6s 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+/* Utility Classes for Big-Tech UI */
+.glass-header {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: rgba(10, 10, 15, 0.75);
+}
+
+.card-hover {
+  transition: all 0.3s ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+}
+
+/* Responsive Grid Adjustments */
+@media (max-width: 768px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
