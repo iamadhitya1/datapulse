@@ -1,109 +1,128 @@
-<div align="center">
-
-<img src="https://img.shields.io/badge/DataPulse-v1.0-7c6dfa?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cG9seWxpbmUgcG9pbnRzPSIyMiAxMiAxOCAxMiAxNSAyMSA5IDMgNiAxMiAyIDEyIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+" />
-
 # DataPulse
 
-**Drop your data. Get instant insights.**
+**Upload data. Get answers.**
 
-*An intelligent, client-side data visualization engine — built for analysts who move fast.*
-
-[![Built with React](https://img.shields.io/badge/React-19-61dafb?style=flat-square&logo=react)](https://react.dev)
-[![Powered by Vite](https://img.shields.io/badge/Vite-8-646cff?style=flat-square&logo=vite)](https://vitejs.dev)
-[![Charts by Recharts](https://img.shields.io/badge/Recharts-3-ff7300?style=flat-square)](https://recharts.org)
-[![License: Private](https://img.shields.io/badge/License-Private-red?style=flat-square)]()
-[![by Rewrite Labs](https://img.shields.io/badge/by-Rewrite%20Labs-7c6dfa?style=flat-square)](https://rewritelabs.vercel.app/)
-
-</div>
+[![Live App](https://img.shields.io/badge/Live%20App-datapulse--rwl.vercel.app-7c6dfa?style=for-the-badge)](https://datapulse-rwl.vercel.app)
+[![Free to Start](https://img.shields.io/badge/Free%20Tier-1%2C000%20rows-7c6dfa?style=for-the-badge)]()
+[![Pro](https://img.shields.io/badge/Pro-₹199%2Fmo-gold?style=for-the-badge)]()
+[![Part of Rewrite Labs](https://img.shields.io/badge/Part%20of-Rewrite%20Labs-0a0a0a?style=for-the-badge)](https://rewritelabs.vercel.app)
 
 ---
 
-## What is DataPulse?
+## What Is DataPulse?
 
-DataPulse is a **zero-backend, fully client-side data intelligence tool** that transforms raw CSV and Excel files into rich, interactive dashboards — instantly, with no setup, no accounts, and no data ever leaving your device.
+DataPulse is an AI-powered data analysis tool. Upload a CSV or Excel file and get instant charts, key metrics, and plain-English insights — in seconds, with no setup and no data ever leaving your device.
 
-Upload a file. The Pulse Engine does the rest.
+You have the data. DataPulse makes it talk.
 
----
-
-## Features
-
-- **Drag & Drop Upload** — supports `.csv`, `.xlsx`, and `.xls` formats
-- **Auto-Architected Dashboards** — the Pulse Engine v1.0 automatically detects numeric, categorical, and time-series columns and renders the most relevant charts
-- **5 Chart Types** — Time Series, Bar Chart, Donut, Scatter Plot, and Grouped Bar Chart
-- **Key Metric Cards** — auto-computed summary statistics (sum, average, min, max, count)
-- **PDF Export** — one-click report export via browser print
-- **100% Client-Side** — your data never leaves your device. No server. No storage.
-- **Dark-mode UI** — high-contrast, minimal design built for focus
+🌐 **[datapulse-rwl.vercel.app](https://datapulse-rwl.vercel.app)**
 
 ---
 
 ## How It Works
 
-```
-Upload File (CSV / XLSX / XLS)
-        ↓
-  Pulse Engine parses & profiles the dataset
-        ↓
-  Detects: numeric columns · categorical columns · time series
-        ↓
-  Auto-selects and renders the most relevant charts
-        ↓
-  Intelligence Report Dashboard — ready in < 1 second
-```
+1. Sign in with Google or email (via Clerk)
+2. Upload a `.csv`, `.xlsx`, or `.xls` file
+3. The Pulse Engine detects column types, auto-selects the best chart types, and renders your dashboard
+4. On Pro: ask the AI follow-up questions about your data in plain English
+
+---
+
+## Free vs Pro
+
+| Feature | Free | Pro |
+|---|---|---|
+| Row limit | 1,000 rows | Unlimited |
+| Chart types | Core charts | All chart types |
+| Key metrics | ✅ | ✅ |
+| AI plain-English insights | ❌ | ✅ |
+| Follow-up Q&A on your data | ❌ | ✅ |
+| Price | ₹0 | ₹199/month · ₹1,499/year |
+
+Pro is billed via Razorpay. Cancel anytime. 7-day money-back guarantee.
+
+---
+
+## Chart Types
+
+| Chart | Best For |
+|---|---|
+| Time Series | Date-based trends |
+| Bar Chart | Categorical comparisons |
+| Donut Chart | Proportions and breakdowns |
+| Scatter Plot | Correlations between numeric columns |
+| Grouped Bar | Multi-series comparisons |
+
+The Pulse Engine selects the most relevant charts automatically based on your column types.
 
 ---
 
 ## Tech Stack
 
-| Layer | Technology |
+| Layer | Tech |
 |---|---|
-| Framework | React 19 + Vite 8 |
+| Framework | React 19 + Vite |
 | Charts | Recharts 3 |
-| File Parsing | PapaParse (CSV) · SheetJS / xlsx (Excel) |
-| Typography | DM Sans · Syne (via Fontsource) |
-| Styling | CSS Variables + Inline Styles |
-| Build | Vite (ESM, fast HMR) |
+| File Parsing | PapaParse (CSV) · SheetJS (Excel) |
+| Auth | Clerk (Google + email sign-in) |
+| Payments | Razorpay (monthly + yearly subscriptions) |
+| AI Insights | Groq API |
+| Deployment | Vercel (serverless functions) |
 
----
+### API Routes (Vercel Serverless)
 
-## Use Cases
-
-DataPulse is built for anyone who works with tabular data exports:
-
-- **Social Media Analytics** — Instagram, YouTube, LinkedIn exports
-- **Sales & Revenue Reports** — monthly summaries, pipeline data
-- **Maintenance & Operations Data** — SAP exports, equipment logs, inspection records
-- **Financial Reports** — budget tracking, cost analysis
-- **Any structured CSV / Excel file**
+| Route | Purpose |
+|---|---|
+| `POST /api/analyze` | AI insights + Q&A on uploaded data |
+| `POST /api/create-subscription` | Creates a Razorpay subscription |
+| `POST /api/verify-payment` | Verifies HMAC signature post-payment |
+| `POST /api/verify-subscription` | Checks active subscription status |
 
 ---
 
 ## Privacy
 
-> **Your data never leaves your device.**
+- Files are parsed **entirely in your browser** — they are never uploaded to any server
+- Only the extracted text/data is sent to the AI when you request insights
+- Auth is handled by Clerk — only your name and email are stored
+- Payment data is handled by Razorpay
 
-DataPulse runs entirely in the browser. There is no backend, no database, and no analytics tracking on your uploaded files. All parsing and computation happens locally in your browser tab.
+---
+
+## Use Cases
+
+DataPulse works on any structured CSV or Excel export:
+
+- Social media analytics (Instagram, YouTube, LinkedIn exports)
+- Sales and revenue reports
+- Maintenance logs and equipment records
+- Financial tracking and budget data
+- Survey results and form responses
+- Any structured tabular dataset
+
+---
+
+## Part of Rewrite Labs
+
+DataPulse is one of six AI tools built under [Rewrite Labs](https://rewritelabs.vercel.app) — an AI tool studio for engineers and builders.
+
+| Tool | What It Solves |
+|---|---|
+| [Unclause](https://unclause-rwl.vercel.app) | Understand contracts before you sign |
+| [ToneFix](https://tonefix-rwl.vercel.app) | Fix your tone before you hit send |
+| [FocusVision](https://focusvision-rwl.vercel.app) | Real-time distraction detection |
+| [Lectura.AI](https://lectura-rwl.vercel.app) | AI lecture transcription + study tools |
+| [Rewrite OS](https://rewriteos-rwl.vercel.app) | Personal OS for engineers |
 
 ---
 
 ## The Builder
 
-**M. Adhitya** — AI Specialist & Tech Scriptwriter at [Rewrite Labs](https://rewritelabs.vercel.app/).
+**M. Adhitya** — CS Engineer · AI Researcher · Published Author · Solo Founder
 
-Operating at the intersection of complex engineering and high-signal communication. DataPulse is built on the Rewrite Labs philosophy: **Systems over Hustle** — intelligent tools that do the heavy lifting so you don't have to.
-
----
-
-## Repository Structure
-
-> The source code for this project is maintained in a **private repository**.
-> This README serves as the public showcase for DataPulse.
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-M.%20Adhitya-0A66C2?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/loveadhitya/)
+[![Rewrite Labs](https://img.shields.io/badge/Studio-rewritelabs.vercel.app-7c6dfa?style=flat-square)](https://rewritelabs.vercel.app)
 
 ---
 
-<div align="center">
-
-© 2026 Rewrite Labs · Built for high-signal efficiency.
-
-</div>
+© 2026 Rewrite Labs · All rights reserved.

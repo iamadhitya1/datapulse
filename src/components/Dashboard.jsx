@@ -1,8 +1,9 @@
 import MetricCards from './MetricCards';
 import AIInsights from './AIInsights';
 import { TimeSeriesChart, BarChartComp, DonutChart, ScatterPlot, GroupedBarChart } from './Charts';
+import { SignedIn, UserButton } from '@clerk/clerk-react';
 
-export default function Dashboard({ summary, fileName, onReset }) {
+export default function Dashboard({ summary, fileName, onReset, isPro, proLoading, getSubscriptionId, onUpgrade }) {
   const { metrics, timeSeriesData, barData, pieData, scatterData, numericCols, categoricalCols, rowCount } = summary;
   const hasMultiMetric = numericCols.length >= 2 && timeSeriesData.length > 0;
 
@@ -33,16 +34,16 @@ export default function Dashboard({ summary, fileName, onReset }) {
             <p style={{ fontSize: '0.65rem', color: 'var(--muted)' }}>{rowCount.toLocaleString()} rows synced</p>
           </div>
           
-          <div style={{ display: 'flex', gap: '8px' }}>
-            <button 
-              onClick={() => window.print()} 
-              style={{
-                background: 'transparent', border: '1px solid var(--border)',
-                color: 'var(--muted)', borderRadius: '8px',
-                padding: '6px 12px', fontSize: '0.75rem', cursor: 'pointer', fontWeight: 500
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            {!isPro && !proLoading && (
+              <button onClick={onUpgrade} style={{
+                background: 'rgba(124,109,250,0.1)', border: '1px solid rgba(124,109,250,0.3)',
+                color: 'var(--accent)', borderRadius: '8px',
+                padding: '6px 12px', fontSize: '0.72rem', cursor: 'pointer', fontWeight: 600,
               }}>
-              Export PDF
-            </button>
+                Upgrade Pro
+              </button>
+            )}
             <button onClick={onReset} style={{
               background: 'var(--accent)', border: 'none',
               color: 'white', borderRadius: '8px',
@@ -51,6 +52,7 @@ export default function Dashboard({ summary, fileName, onReset }) {
             }}>
               New File
             </button>
+            <SignedIn><UserButton afterSignOutUrl="/" /></SignedIn>
           </div>
         </div>
       </header>
@@ -67,7 +69,14 @@ export default function Dashboard({ summary, fileName, onReset }) {
           </p>
         </div>
 
-        <AIInsights summary={{ metrics, barData, numericCols, categoricalCols, rowCount }} fileName={fileName} />
+        <AIInsights
+          summary={{ metrics, barData, numericCols, categoricalCols, rowCount }}
+          fileName={fileName}
+          isPro={isPro}
+          proLoading={proLoading}
+          getSubscriptionId={getSubscriptionId}
+          onUpgrade={onUpgrade}
+        />
 
         <MetricCards metrics={metrics} />
 
@@ -77,10 +86,7 @@ export default function Dashboard({ summary, fileName, onReset }) {
           gap: 24,
           marginTop: '1.5rem'
         }}>
-          {timeSeriesData.length > 0 && (
-            <TimeSeriesChart data={timeSeriesData} numericCols={numericCols} />
-          )}
-
+          {/* Free charts */}
           {barData.length > 0 && (
             <BarChartComp data={barData} label={categoricalCols[0]?.col} />
           )}
@@ -89,12 +95,42 @@ export default function Dashboard({ summary, fileName, onReset }) {
             <DonutChart data={pieData} />
           )}
 
-          {scatterData.length > 0 && numericCols.length >= 2 && (
-            <ScatterPlot data={scatterData} numericCols={numericCols} />
-          )}
-
-          {hasMultiMetric && (
-            <GroupedBarChart data={timeSeriesData} numericCols={numericCols} />
+          {/* Pro-only charts */}
+          {isPro ? (
+            <>
+              {timeSeriesData.length > 0 && (
+                <TimeSeriesChart data={timeSeriesData} numericCols={numericCols} />
+              )}
+              {scatterData.length > 0 && numericCols.length >= 2 && (
+                <ScatterPlot data={scatterData} numericCols={numericCols} />
+              )}
+              {hasMultiMetric && (
+                <GroupedBarChart data={timeSeriesData} numericCols={numericCols} />
+              )}
+            </>
+          ) : (timeSeriesData.length > 0 || (scatterData.length > 0 && numericCols.length >= 2)) && (
+            <div style={{
+              background: 'var(--bg2)', border: '1px dashed var(--border2)',
+              borderRadius: 'var(--radius)', padding: '3rem 2rem',
+              display: 'flex', flexDirection: 'column', alignItems: 'center',
+              justifyContent: 'center', gap: '0.75rem', textAlign: 'center',
+            }}>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.6 }}>
+                <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              <p style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--text)', margin: 0 }}>
+                Time Series + Scatter plots are Pro
+              </p>
+              <p style={{ color: 'var(--muted)', fontSize: '0.8rem', maxWidth: 280, margin: 0 }}>
+                Upgrade to unlock trend analysis, correlations, and grouped comparisons.
+              </p>
+              <button onClick={onUpgrade} style={{
+                marginTop: '0.25rem', background: 'var(--accent)', color: 'white',
+                border: 'none', borderRadius: 8, padding: '8px 20px',
+                fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer',
+                boxShadow: '0 4px 14px rgba(124,109,250,0.25)',
+              }}>Upgrade to Pro</button>
+            </div>
           )}
         </div>
 
