@@ -39,7 +39,7 @@ export default function PricingModal({ onClose, onUpgrade }) {
           });
           const vd = await v.json();
           if (vd.ok) { onUpgrade(subscriptionId); }
-          else { setError('Payment verification failed. Contact support@rewritelabs.in'); }
+          else { setError('Payment verification failed. Contact rewritelabshq@gmail.com'); }
         },
         modal: { ondismiss: () => setLoading(false) },
       });
@@ -160,7 +160,7 @@ export default function PricingModal({ onClose, onUpgrade }) {
         )}
 
         <p style={{ fontSize: '0.7rem', color: 'var(--muted)', textAlign: 'center', marginTop: '0.75rem' }}>
-          7-day money-back guarantee · Cancel anytime · support@rewritelabs.in
+          7-day money-back guarantee · Cancel anytime · rewritelabshq@gmail.com
         </p>
       </div>
     </div>

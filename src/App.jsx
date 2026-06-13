@@ -64,9 +64,9 @@ function AppContent() {
         </div>
       </div>
       <div style={{ textAlign: 'center' }}>
-        <p style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '1.2rem', color: 'var(--text)', marginBottom: '0.5rem' }}>Architecting Dashboard...</p>
+        <p style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '1.2rem', color: 'var(--text)', marginBottom: '0.5rem' }}>Analyzing your data...</p>
         <p style={{ color: 'var(--muted)', fontSize: '0.85rem' }}>
-          Processing <span style={{ color: 'var(--accent)', fontWeight: 600 }}>{fileName}</span>
+          Reading <span style={{ color: 'var(--accent)', fontWeight: 600 }}>{fileName}</span>
         </p>
       </div>
     </div>

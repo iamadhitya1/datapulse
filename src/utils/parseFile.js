@@ -46,11 +46,22 @@ export function parseFile(file) {
 function processData(raw) {
   if (!raw || raw.length === 0) throw new Error('The file appears to be empty.');
 
-  const columns = Object.keys(raw[0]);
+  // Rename __EMPTY_N keys (Excel files without headers) to Column A, B, C...
+  const rawKeys = Object.keys(raw[0]);
+  let emptyCount = 0;
+  const keyMap = {};
+  rawKeys.forEach(k => {
+    keyMap[k] = /^__EMPTY/.test(k) ? `Column ${String.fromCharCode(65 + emptyCount++)}` : k;
+  });
+  const hasRenames = rawKeys.some(k => keyMap[k] !== k);
+  const data = hasRenames
+    ? raw.map(row => Object.fromEntries(rawKeys.map(k => [keyMap[k], row[k]])))
+    : raw;
+  const columns = rawKeys.map(k => keyMap[k]);
 
   const colMeta = columns.map((col) => {
     // Extract non-null values for analysis
-    const values = raw.map((r) => r[col]).filter((v) => v !== '' && v != null);
+    const values = data.map((r) => r[col]).filter((v) => v !== '' && v != null);
     
     if (values.length === 0) {
       return { col, isNumeric: false, isDate: false, isCategorical: false };
@@ -104,7 +115,7 @@ function processData(raw) {
   const dateCols = colMeta.filter((c) => c.isDate);
 
   // Re-map rows with cleaned numeric data for visualization
-  const cleanedRows = raw.map((row) => {
+  const cleanedRows = data.map((row) => {
     const out = { ...row };
     numericCols.forEach(({ col }) => {
       const v = row[col];
@@ -213,8 +224,9 @@ export function summariseData(parsed) {
 /**
  * Utility: Pretty-print column names
  */
-function formatLabel(str) {
-  return str.replace(/[_-]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+export function formatLabel(str) {
+  if (!str) return '';
+  return str.replace(/[_-]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()).trim();
 }
 
 /**
