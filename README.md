@@ -123,7 +123,7 @@ DataPulse is one of eight AI tools built under [Rewrite Labs](https://rewritelab
 
 ## Built by
 
-**[M. Adhitya](https://iamadhitya.vercel.app)** — Founder of [Rewrite Labs](https://rewritelabs.vercel.app), final-year B.Tech Computer Engineering student at IITRAM Ahmedabad. Builds AI products and open source libraries.
+**[M. Adhitya](https://iamadhitya.vercel.app)** — builder at [Rewrite Labs](https://rewritelabs.vercel.app) personal studio, final-year B.Tech Computer Engineering student at IITRAM Ahmedabad. Builds AI products and open source libraries.
 
 🌐 [iamadhitya.vercel.app](https://iamadhitya.vercel.app) · [LinkedIn](https://www.linkedin.com/in/loveadhitya/) · [GitHub](https://github.com/iamadhitya1)
 
