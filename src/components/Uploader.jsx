@@ -28,7 +28,30 @@ export default function Uploader({ onFile }) {
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '4rem 2rem' }}>
-      
+
+      <div style={{ position: 'fixed', top: 16, right: 16, zIndex: 20, display: 'flex', gap: 8 }}>
+        <a
+          href="/legal.html"
+          style={{
+            fontSize: '0.75rem', color: 'var(--muted)', textDecoration: 'none',
+            border: '1px solid var(--border2)', borderRadius: 8, padding: '6px 12px',
+            background: 'var(--bg2)',
+          }}
+        >
+          Privacy &amp; Terms
+        </a>
+        <a
+          href="mailto:rewritelabshq@gmail.com?subject=DataPulse%20Support"
+          style={{
+            fontSize: '0.75rem', color: 'var(--muted)', textDecoration: 'none',
+            border: '1px solid var(--border2)', borderRadius: 8, padding: '6px 12px',
+            background: 'var(--bg2)',
+          }}
+        >
+          Contact Support
+        </a>
+      </div>
+
       {/* Header Section with New Branding */}
       <div className="fade-up" style={{ textAlign: 'center', marginBottom: '3rem' }}>
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: '12px', marginBottom: '1.5rem' }}>

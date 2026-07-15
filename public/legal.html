@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Legal · DataPulse by Rewrite Labs</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bg: #0a0a0f; --surface: #14141c; --border: #23232f; --text-1: #e8e8ee; --text-2: #9494a8; --text-3: #55556a; --accent: #7c6dfa; }
+    body {
+      background: var(--bg); color: var(--text-1);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.7; padding: 2rem 1rem 5rem;
+    }
+    .inner { max-width: 720px; margin: 0 auto; }
+    .back { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); text-decoration: none; font-size: 0.85rem; font-weight: 600; margin-bottom: 2.5rem; }
+    .back:hover { opacity: 0.8; }
+    .hero { margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+    h1 { font-size: 1.8rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 0.4rem; }
+    .subtitle { font-size: 0.8rem; color: var(--text-3); }
+    .section { margin-bottom: 3rem; }
+    h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: 1.1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
+    h3 { font-size: 0.9rem; font-weight: 700; color: var(--text-1); margin-top: 1.3rem; margin-bottom: 0.4rem; }
+    p { font-size: 0.88rem; color: var(--text-2); margin-bottom: 0.75rem; }
+    ul { font-size: 0.88rem; color: var(--text-2); padding-left: 1.3rem; margin-bottom: 0.75rem; }
+    li { margin-bottom: 0.3rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    strong { color: var(--text-1); font-weight: 600; }
+    .contact-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; margin-top: 0.5rem; }
+    .contact-box p { margin-bottom: 0.4rem; }
+    .contact-box p:last-child { margin-bottom: 0; }
+  </style>
+</head>
+<body>
+  <div class="inner">
+    <a href="/" class="back">← Back to DataPulse</a>
+
+    <div class="hero">
+      <h1>Legal</h1>
+      <p class="subtitle">DataPulse · Rewrite Labs · Last updated July 2026</p>
+    </div>
+
+    <div class="section">
+      <h2>Privacy Policy</h2>
+      <p>DataPulse is a product of Rewrite Labs. This policy explains what data we collect and how it's used.</p>
+
+      <h3>What we collect</h3>
+      <ul>
+        <li><strong>Account data</strong> — your name and email via Clerk (our authentication provider).</li>
+        <li><strong>Your files</strong> — CSV/Excel files you upload are parsed entirely in your browser. Free-tier AI insights use your own API key (Groq or Gemini) sent directly from your browser to that provider. Pro AI insights send a summary of your data's metrics (not the raw file) to our server for analysis.</li>
+        <li><strong>Payment data</strong> — processed entirely by Razorpay. We never see or store your card details.</li>
+      </ul>
+
+      <h3>How we use it</h3>
+      <ul>
+        <li>To authenticate you and provide access to your account and Pro features.</li>
+        <li>To process subscription payments and verify your plan status.</li>
+        <li>We do not sell, rent, or share your personal data or file contents with any third party for advertising or marketing.</li>
+      </ul>
+
+      <h3>Third-party services</h3>
+      <ul>
+        <li><strong>Clerk</strong> (authentication) — <a href="https://clerk.com/legal/privacy" target="_blank" rel="noopener">clerk.com/legal/privacy</a></li>
+        <li><strong>Razorpay</strong> (payments) — <a href="https://razorpay.com/privacy/" target="_blank" rel="noopener">razorpay.com/privacy</a></li>
+        <li><strong>Groq / Google Gemini</strong> (AI insights, free tier) — governed by their respective terms; used only when you supply your own API key.</li>
+      </ul>
+
+      <h3>Data retention &amp; deletion</h3>
+      <p>We do not store your uploaded files. Account data is retained as long as your account is active. Email <strong>rewritelabshq@gmail.com</strong> to request deletion — processed within 7 business days.</p>
+
+      <h3>Cookies</h3>
+      <p>We use only essential session cookies set by Clerk for authentication. We do not use tracking or advertising cookies.</p>
+    </div>
+
+    <div class="section">
+      <h2>Terms &amp; Conditions</h2>
+      <p>By using DataPulse, you agree to these terms. If you do not agree, please do not use the service.</p>
+
+      <h3>Eligibility</h3>
+      <p>You must be at least 18 years old to use DataPulse.</p>
+
+      <h3>Subscriptions &amp; billing</h3>
+      <ul>
+        <li>Free plan is limited to 1,000 rows per file. Pro is billed monthly (₹199) or yearly (₹1,499) via Razorpay and unlocks unlimited rows plus server-side AI insights.</li>
+        <li>Subscriptions auto-renew. Cancel anytime — Pro access continues until the end of the current billing period.</li>
+        <li><strong>Grandfathered pricing:</strong> your subscription price is locked in for as long as it stays active, even if prices increase for new subscribers.</li>
+      </ul>
+
+      <h3>Acceptable use</h3>
+      <p>You must not upload files containing others' confidential data without consent, or attempt to abuse or reverse-engineer the service.</p>
+
+      <h3>Disclaimer</h3>
+      <p>AI-generated insights are suggestions only and may not be fully accurate — always verify important conclusions independently. DataPulse is not responsible for decisions made based on AI output.</p>
+
+      <h3>Limitation of liability</h3>
+      <p>Rewrite Labs shall not be liable for any indirect, incidental, or consequential damages arising from your use of DataPulse. Our total liability is limited to the amount you paid in the 30 days prior to the claim.</p>
+
+      <h3>Changes to terms</h3>
+      <p>We may update these terms at any time. Continued use after changes constitutes acceptance.</p>
+    </div>
+
+    <div class="section">
+      <h2>Refund &amp; Cancellation Policy</h2>
+      <h3>7-day money-back guarantee</h3>
+      <p>If you are not satisfied with your Pro subscription, you may request a <strong>full refund within 7 days</strong> of your first payment. No questions asked.</p>
+
+      <h3>How to request a refund</h3>
+      <p>Email <a href="mailto:rewritelabshq@gmail.com"><strong>rewritelabshq@gmail.com</strong></a> with subject "Refund Request" and include your registered email and date of payment. Approved refunds are credited within <strong>5–7 working days</strong> via Razorpay.</p>
+
+      <h3>Cancellations</h3>
+      <p>Cancelling stops future billing immediately. You retain Pro access until the end of your current paid period.</p>
+    </div>
+
+    <div class="section">
+      <h2>Contact Us</h2>
+      <p>For support, questions, or refund requests:</p>
+      <div class="contact-box">
+        <p><strong>Email:</strong> <a href="mailto:rewritelabshq@gmail.com?subject=DataPulse%20Support">rewritelabshq@gmail.com</a></p>
+        <p><strong>Product:</strong> DataPulse by Rewrite Labs</p>
+        <p><strong>Response time:</strong> within 2 business days</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -52,6 +52,18 @@ export default function Dashboard({ summary, fileName, onReset, isPro, proLoadin
             }}>
               New File
             </button>
+            <a href="/legal.html" style={{
+              fontSize: '0.75rem', color: 'var(--muted)', textDecoration: 'none',
+              border: '1px solid var(--border)', borderRadius: 8, padding: '6px 12px',
+            }}>
+              Privacy &amp; Terms
+            </a>
+            <a href="mailto:rewritelabshq@gmail.com?subject=DataPulse%20Support" style={{
+              fontSize: '0.75rem', color: 'var(--muted)', textDecoration: 'none',
+              border: '1px solid var(--border)', borderRadius: 8, padding: '6px 12px',
+            }}>
+              Contact Support
+            </a>
             <SignedIn><UserButton afterSignOutUrl="/" /></SignedIn>
           </div>
         </div>

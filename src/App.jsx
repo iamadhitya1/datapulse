@@ -173,6 +173,11 @@ export default function App() {
             <p style={{ color: 'var(--muted)', fontSize: '0.75rem', marginTop: '1rem' }}>
               Free · 1,000 rows · Pro unlocks unlimited + AI
             </p>
+            <p style={{ marginTop: '1.5rem' }}>
+              <a href="/legal.html" style={{ color: 'var(--muted)', fontSize: '0.75rem' }}>Privacy &amp; Terms</a>
+              {' · '}
+              <a href="mailto:rewritelabshq@gmail.com?subject=DataPulse%20Support" style={{ color: 'var(--muted)', fontSize: '0.75rem' }}>Contact Support</a>
+            </p>
           </div>
         </div>
       </SignedOut>
