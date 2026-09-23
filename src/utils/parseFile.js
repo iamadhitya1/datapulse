@@ -22,10 +22,10 @@ export function parseFile(file) {
       reader.onload = (e) => {
         try {
           const data = new Uint8Array(e.target.result);
-          const workbook = XLSX.read(data, { type: 'array' });
+          const workbook = XLSX.read(data, { type: 'array', cellDates: true });
           const firstSheetName = workbook.SheetNames[0];
           const worksheet = workbook.Sheets[firstSheetName];
-          const raw = XLSX.utils.sheet_to_json(worksheet, { defval: '' });
+          const raw = sheetToObjects(worksheet);
           resolve(processData(raw));
         } catch (err) {
           reject(new Error(`Excel Parse Error: ${err.message}`));
@@ -40,11 +40,91 @@ export function parseFile(file) {
 }
 
 /**
+ * Real-world Excel exports (pivot tables, report downloads) often put a title
+ * line — one cell, like "Details for X — Y" — on row 1, sometimes a blank row
+ * after it, and the actual column headers a few rows down. Assuming row 1 is
+ * always the header row turns every real column into a useless __EMPTY_N
+ * placeholder. Scan the first few rows and use the first one that looks like
+ * a real header row (at least 2 non-empty cells) instead.
+ */
+function sheetToObjects(worksheet) {
+  const aoa = XLSX.utils.sheet_to_json(worksheet, { header: 1, defval: '' });
+  const nonEmptyCount = (row) => row.filter((c) => String(c).trim() !== '').length;
+
+  const scanLimit = Math.min(aoa.length, 10);
+  let headerRowIdx = 0;
+  for (let i = 0; i < scanLimit; i++) {
+    if (nonEmptyCount(aoa[i]) >= 2) { headerRowIdx = i; break; }
+  }
+
+  const headers = aoa[headerRowIdx].map((h, i) => (String(h).trim() !== '' ? String(h).trim() : `Column ${String.fromCharCode(65 + i)}`));
+  return aoa.slice(headerRowIdx + 1)
+    .filter((row) => nonEmptyCount(row) > 0)
+    .map((row) => Object.fromEntries(headers.map((h, i) => [h, row[i] ?? ''])));
+}
+
+/**
+ * Cleans a single cell into a number, or null if it isn't really one.
+ * Requires the WHOLE cleaned cell to be a plain number, not just a leading
+ * prefix of one — plain parseFloat would silently accept "50% - 60%" as 50,
+ * or turn a genuinely unparseable cell like "~120"/"N/A" into a fake 0 instead
+ * of correctly excluding it. Shared by column-level classification and by the
+ * per-row cleanup below so the two can't silently disagree with each other.
+ */
+function cleanNumericCell(v) {
+  if (typeof v === 'number') return v;
+  // Strips $, ₹, %, and commas — ₹ matters here specifically because this
+  // product's target users are Indian small businesses, whose sales/expense
+  // sheets are the single most likely real-world file to hit this path.
+  const cleaned = String(v).replace(/[$₹,%]/g, '').trim();
+  if (!/^-?\d+(\.\d+)?$/.test(cleaned)) return null;
+  const parsed = parseFloat(cleaned);
+  return isNaN(parsed) ? null : parsed;
+}
+
+// Date.parse is notoriously lenient — Date.parse("$800") succeeds (it misreads
+// the bare number as a year) — so it can't be trusted alone to detect dates.
+// Require an actual date-like shape (separators, or a month name) first.
+function looksLikeDateString(s) {
+  const str = String(s).trim();
+  if (/^\d{1,4}[/\-.]\d{1,2}[/\-.]\d{1,4}$/.test(str)) return true;
+  if (/[A-Za-z]{3,9}.*\d{4}/.test(str)) return true;
+  if (/^\d{4}-\d{2}-\d{2}([T ]\d{2}:\d{2})?/.test(str)) return true;
+  return false;
+}
+
+// A genuine auto-increment ID column (Order ID: 1,2,3… / S.R.No: 1,2,3…) is
+// almost always a run of consecutive integers.
+function looksSequential(nums) {
+  if (nums.length < 3 || !nums.every(Number.isInteger)) return false;
+  const sorted = [...nums].sort((a, b) => a - b);
+  let consecutive = 0;
+  for (let i = 1; i < sorted.length; i++) if (sorted[i] - sorted[i - 1] === 1) consecutive++;
+  return consecutive / (sorted.length - 1) > 0.8;
+}
+
+// Phone/account numbers: large whole numbers, never a real metric to average.
+function looksLikeIdentifierMagnitude(nums) {
+  return nums.every((n) => Number.isInteger(n) && Math.abs(n) >= 10_000_000);
+}
+
+/**
  * The Intelligence Engine:
  * Cleans data, detects types, and suppresses outliers for maximum accuracy.
  */
-function processData(raw) {
+export function processData(raw) {
   if (!raw || raw.length === 0) throw new Error('The file appears to be empty.');
+
+  // Excel date cells arrive as JS Date objects (via cellDates: true) rather than
+  // strings — normalize to a plain YYYY-MM-DD string so labels/grouping/date
+  // detection all see one consistent shape instead of a verbose Date.toString().
+  raw = raw.map((row) => {
+    const out = { ...row };
+    for (const k in out) {
+      if (out[k] instanceof Date) out[k] = out[k].toISOString().slice(0, 10);
+    }
+    return out;
+  });
 
   // Rename __EMPTY_N keys (Excel files without headers) to Column A, B, C...
   const rawKeys = Object.keys(raw[0]);
@@ -62,29 +142,31 @@ function processData(raw) {
   const colMeta = columns.map((col) => {
     // Extract non-null values for analysis
     const values = data.map((r) => r[col]).filter((v) => v !== '' && v != null);
-    
+
     if (values.length === 0) {
       return { col, isNumeric: false, isDate: false, isCategorical: false };
     }
 
     // 1. High-Precision Numeric Scrubbing
-    const numericVals = values.map((v) => {
-      if (typeof v === 'number') return v;
-      // Aggressive Regex: Removes $, %, and commas so "1,200.50%" becomes 1200.5
-      const cleaned = String(v).replace(/[$,%]/g, '');
-      const parsed = parseFloat(cleaned);
-      return isNaN(parsed) ? null : parsed;
-    }).filter((v) => v !== null);
+    const numericVals = values.map(cleanNumericCell).filter((v) => v !== null);
 
-    // 2. ID Detection (Accuracy Safeguard)
-    // If every row is unique and it's a number, it's likely a Serial/ID.
+    // 2. Date Detection (must run before numeric classification — parseFloat("01-06-2026")
+    // silently reads the leading "01" as 1, which would otherwise misclassify dates as numbers)
+    const isDate = values.every((v) => typeof v !== 'number') &&
+      (values.filter((v) => looksLikeDateString(v) && !isNaN(Date.parse(String(v)))).length / values.length > 0.7);
+
+    // 3. ID Detection (Accuracy Safeguard)
+    // Full uniqueness alone isn't enough — real metrics (order amounts, scores)
+    // are often 100% unique too. Only treat as an ID/serial when the values also
+    // look like one: a consecutive sequence (1,2,3…) or identifier-sized numbers
+    // (phone/account numbers), not just "every value happens to differ."
     const uniqueCount = new Set(values.map(String)).size;
     const uniqueRatio = uniqueCount / values.length;
-    const isProbablyID = uniqueRatio > 0.95 && numericVals.length === values.length;
+    const isHighlyUnique = uniqueRatio > 0.95 && numericVals.length === values.length;
+    const isProbablyID = isHighlyUnique && (looksSequential(numericVals) || looksLikeIdentifierMagnitude(numericVals));
 
-    // 3. Classification Logic
-    const isNumeric = (numericVals.length / values.length > 0.7) && !isProbablyID;
-    const isDate = !isNumeric && values.some((v) => !isNaN(Date.parse(String(v))));
+    // 4. Classification Logic
+    const isNumeric = !isDate && (numericVals.length / values.length > 0.7) && !isProbablyID;
     const isCategorical = !isNumeric && !isDate && uniqueCount <= Math.min(25, raw.length * 0.5);
 
     // 4. Five-Nines Math (Outlier Suppression)
@@ -114,12 +196,14 @@ function processData(raw) {
   const categoricalCols = colMeta.filter((c) => c.isCategorical);
   const dateCols = colMeta.filter((c) => c.isDate);
 
-  // Re-map rows with cleaned numeric data for visualization
+  // Re-map rows with cleaned numeric data for visualization. A cell that fails
+  // to clean becomes null (genuinely missing), not 0 — coercing "~120" or "N/A"
+  // to 0 would silently corrupt every chart/sum built from this column with a
+  // fake reading instead of correctly leaving it out.
   const cleanedRows = data.map((row) => {
     const out = { ...row };
     numericCols.forEach(({ col }) => {
-      const v = row[col];
-      out[col] = typeof v === 'number' ? v : parseFloat(String(v).replace(/[$,%]/g, '')) || 0;
+      out[col] = cleanNumericCell(row[col]);
     });
     return out;
   });

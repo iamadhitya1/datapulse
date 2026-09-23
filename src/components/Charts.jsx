@@ -134,7 +134,7 @@ export function BarChartComp({ data, catLabel, numLabel }) {
   return (
     <Card
       title={`Top ${displayCat}s by ${displayNum}`}
-      subtitle={`Which ${displayCat.toLowerCase()} has the highest total? Longer bars = bigger values.`}
+      subtitle={`Which ${displayCat.toLowerCase()} has the highest ${displayNum.toLowerCase()}? Longer bars = bigger values.`}
       delay={4}
     >
       <ResponsiveContainer width="100%" height={280}>
