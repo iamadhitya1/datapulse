@@ -123,7 +123,7 @@ DataPulse is one of eight AI tools built under [Rewrite Labs](https://rewritelab
 
 ## Built by
 
-**[M. Adhitya](https://iamadhitya.vercel.app)** — builder at [Rewrite Labs](https://rewritelabs.vercel.app) personal studio, final-year B.Tech Computer Engineering student at IITRAM Ahmedabad. Builds AI products and open source libraries.
+**[M. Adhitya](https://iamadhitya.vercel.app)** — builder at [Rewrite Labs](https://rewritelabs.vercel.app) personal studio, final-year B.Tech Computer Engineering student. Builds AI products and open source libraries.
 
 🌐 [iamadhitya.vercel.app](https://iamadhitya.vercel.app) · [LinkedIn](https://www.linkedin.com/in/iamadhitya/) · [GitHub](https://github.com/iamadhitya1)
 
@@ -131,3 +131,68 @@ DataPulse is one of eight AI tools built under [Rewrite Labs](https://rewritelab
 
 © 2026 [M. Adhitya](https://iamadhitya.vercel.app) · Rewrite Labs · All rights reserved.  
 **rewritelabshq@gmail.com** · [@rewritelabshq](https://x.com/rewritelabshq)
+
+---
+
+## Set up on a new laptop
+
+Install [Git](https://git-scm.com) and [Node.js 22](https://nodejs.org). Then:
+
+```powershell
+git clone https://github.com/iamadhitya1/datapulse.git datapulse
+```
+
+```powershell
+cd datapulse
+```
+
+```powershell
+npm ci
+```
+
+### Keys
+
+Create `.env.local` in the project folder. Never commit it. Add the same values in the Vercel
+project under Settings, Environment Variables.
+
+| Name | Where to get it |
+|---|---|
+| `VITE_CLERK_PUBLISHABLE_KEY` | Clerk dashboard, API keys |
+| `VITE_RAZORPAY_KEY_ID` | Razorpay dashboard, API keys (public key id) |
+| `GROQ_API_KEY` | console.groq.com, API keys |
+| `RAZORPAY_KEY_ID` | Razorpay dashboard, API keys |
+| `RAZORPAY_KEY_SECRET` | Razorpay dashboard, API keys (server only) |
+
+### Run, test and deploy
+
+```powershell
+npm run dev
+```
+
+```powershell
+npm test
+```
+
+`npm run dev` serves the frontend only. The functions in `api/` run on Vercel (or with `npx vercel dev`).
+
+Deploy. Link the project once. The build script then writes a separate deploy folder:
+
+```powershell
+npx vercel link --project datapulse
+```
+
+```powershell
+npm run build:vercel
+```
+
+```powershell
+cd ../datapulse-deploy
+```
+
+```powershell
+npx vercel --prod
+```
+
+## Licence
+
+All rights reserved. See [LICENSE](LICENSE).
