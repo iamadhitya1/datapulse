@@ -175,11 +175,8 @@ npm test
 
 `npm run dev` serves the frontend only. The functions in `api/` run on Vercel (or with `npx vercel dev`).
 
-Deploy. Link the project once. The build script then writes a separate deploy folder:
-
-```powershell
-npx vercel link --project datapulse
-```
+Deploy. The build script writes a separate deploy folder and clears it each time, without the
+Vercel project link, so link inside that folder after every build:
 
 ```powershell
 npm run build:vercel
@@ -187,6 +184,10 @@ npm run build:vercel
 
 ```powershell
 cd ../datapulse-deploy
+```
+
+```powershell
+npx vercel link --project datapulse
 ```
 
 ```powershell
